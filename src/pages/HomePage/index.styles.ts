@@ -12,7 +12,7 @@ export const AppWrapper = styled(Box, {
   display: "flex",
   alignItems: "center",
   justifyContent: "center",
-  padding: "24px",
+  padding: "76px 24px 24px",
   position: "relative",
   boxSizing: "border-box",
   "@supports (height: 100dvh)": {
@@ -20,7 +20,7 @@ export const AppWrapper = styled(Box, {
   },
   "@media (max-width: 600px)": {
     alignItems: "stretch",
-    padding: "calc(12px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))",
+    padding: "calc(68px + env(safe-area-inset-top)) 12px calc(12px + env(safe-area-inset-bottom))",
   },
 }));
 
@@ -50,7 +50,7 @@ export const HeroCard = styled(Box)({
     flexDirection: "column",
     flex: 1,
     minHeight:
-      "calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom))",
+      "calc(100dvh - 80px - env(safe-area-inset-top) - env(safe-area-inset-bottom))",
     padding: "24px 20px",
     borderRadius: 20,
     background:

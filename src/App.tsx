@@ -1,4 +1,5 @@
-import { CssBaseline, ThemeProvider } from "@mui/material";
+import { Button, CssBaseline, ThemeProvider } from "@mui/material";
+import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
 import {
   BrowserRouter,
   Route,
@@ -30,23 +31,40 @@ function AppRoutes() {
     document.body.scrollTop = 0;
   }, [location.pathname]);
 
-  useEffect(() => {
-    const handlePopState = () => {
-      navigate(location.pathname + location.search, { replace: true });
-    };
-
-    window.addEventListener("popstate", handlePopState);
-    return () => window.removeEventListener("popstate", handlePopState);
-  }, [location.pathname, location.search, navigate]);
-
   return (
-    <Routes>
-      <Route path="/" element={<HomePage />} />
-      <Route path="/acquaintance" element={<AcquaintancePage />} />
-      <Route path="/voting" element={<VotingPage />} />
-      <Route path="/night" element={<NightPage />} />
-      <Route path="/day" element={<DayPage />} />
-    </Routes>
+    <>
+      {location.pathname !== "/" && (
+        <Button
+          onClick={() => navigate(-1)}
+          startIcon={<ArrowBackRoundedIcon />}
+          sx={{
+            position: "fixed",
+            top: "calc(12px + env(safe-area-inset-top))",
+            left: { xs: 12, sm: 24 },
+            zIndex: 30,
+            color: "rgba(248,250,252,0.88)",
+            border: "1px solid rgba(255,255,255,0.2)",
+            borderRadius: 999,
+            background: "rgba(5,13,24,0.76)",
+            backdropFilter: "blur(12px)",
+            textTransform: "none",
+            "&:hover": {
+              borderColor: "rgba(255,255,255,0.4)",
+              background: "rgba(255,255,255,0.1)",
+            },
+          }}
+        >
+          Back
+        </Button>
+      )}
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/acquaintance" element={<AcquaintancePage />} />
+        <Route path="/voting" element={<VotingPage />} />
+        <Route path="/night" element={<NightPage />} />
+        <Route path="/day" element={<DayPage />} />
+      </Routes>
+    </>
   );
 }
 

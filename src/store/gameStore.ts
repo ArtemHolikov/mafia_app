@@ -788,6 +788,18 @@ export const useGameStore = create(
           votingTie: null,
         })),
 
+      removeRaisedForVoting: (playerId: number) =>
+        set((state: any) => ({
+          players: state.players.map((player: any) =>
+            player.id === playerId
+              ? { ...player, raisedForVoting: false }
+              : player,
+          ),
+          raisedForVotingPlayers: state.raisedForVotingPlayers.filter(
+            (player: any) => player.id !== playerId,
+          ),
+        })),
+
       resetForLobby: () =>
         set((state: any) => ({
           phase: "lobby",

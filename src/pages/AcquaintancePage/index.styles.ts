@@ -10,7 +10,7 @@ export const PageWrapper = styled(Box, {
   minHeight: "100vh",
   width: "100%",
   padding:
-    "calc(24px + env(safe-area-inset-top)) 24px calc(96px + env(safe-area-inset-bottom))",
+    "calc(76px + env(safe-area-inset-top)) 24px calc(96px + env(safe-area-inset-bottom))",
   overflow: "auto",
   position: "relative",
   "@supports (height: 100dvh)": {
@@ -18,7 +18,7 @@ export const PageWrapper = styled(Box, {
   },
   "@media (max-width: 600px)": {
     padding:
-      "calc(16px + env(safe-area-inset-top)) 12px calc(190px + env(safe-area-inset-bottom))",
+      "calc(68px + env(safe-area-inset-top)) 12px calc(190px + env(safe-area-inset-bottom))",
   },
 }));
 

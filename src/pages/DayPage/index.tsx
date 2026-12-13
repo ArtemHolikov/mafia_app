@@ -221,6 +221,9 @@ export const DayPage = () => {
 
   const addFoul = useGameStore((state: any) => state.addFoul);
   const raisedForVoting = useGameStore((state: any) => state.raisedForVoting);
+  const removeRaisedForVoting = useGameStore(
+    (state: any) => state.removeRaisedForVoting,
+  );
   const raisedForVotingPlayers = useGameStore(
     (state: any) => state.raisedForVotingPlayers,
   );
@@ -266,17 +269,17 @@ export const DayPage = () => {
   };
 
   const handleNominatePlayer = () => {
-    if (
-      !selectedPlayer ||
-      nominationWasGivenForSelectionRef.current ||
-      selectedPlayerAlreadyRaised
-    ) {
+    if (!selectedPlayer || nominationWasGivenForSelectionRef.current) {
       return;
     }
 
     nominationWasGivenForSelectionRef.current = true;
     setNominationWasGivenForSelection(true);
-    raisedForVoting(selectedPlayer.id);
+    if (selectedPlayerAlreadyRaised) {
+      removeRaisedForVoting(selectedPlayer.id);
+    } else {
+      raisedForVoting(selectedPlayer.id);
+    }
     setSelectedPlayerId(null);
     setFoulWasGivenForSelection(false);
     setNominationWasGivenForSelection(false);
@@ -514,7 +517,6 @@ export const DayPage = () => {
             !selectedPlayer ||
             nominationWasGivenForSelection ||
             foulWasGivenForSelection ||
-            selectedPlayerAlreadyRaised ||
             isMafiaWinConditionMet ||
             isTownWinConditionMet ||
             isDrawConditionMet
@@ -530,14 +532,16 @@ export const DayPage = () => {
               "& .MuiButton-startIcon": { mr: 0.5, ml: 0 },
             },
           }}
-          aria-label="Nominate player"
+          aria-label={
+            selectedPlayerAlreadyRaised ? "Unnominate player" : "Nominate player"
+          }
           startIcon={<HowToVoteRoundedIcon />}
         >
           <Box component="span" sx={{ display: { xs: "none", sm: "inline" } }}>
-            Nominate player
+            {selectedPlayerAlreadyRaised ? "Unnominate player" : "Nominate player"}
           </Box>
           <Box component="span" sx={{ display: { xs: "inline", sm: "none" } }}>
-            Nominate
+            {selectedPlayerAlreadyRaised ? "Unnominate" : "Nominate"}
           </Box>
         </NightActionButton>
 

@@ -26,6 +26,9 @@ export const AcquaintancePage = () => {
   const setPhase = useGameStore((state: any) => state.setPhase);
   const setRound = useGameStore((state: any) => state.setRound);
   const raisedForVoting = useGameStore((state: any) => state.raisedForVoting);
+  const removeRaisedForVoting = useGameStore(
+    (state: any) => state.removeRaisedForVoting,
+  );
   const clearRaisedForVoting = useGameStore(
     (state: any) => state.clearRaisedForVoting,
   );
@@ -159,17 +162,17 @@ export const AcquaintancePage = () => {
   };
 
   const handleNominatePlayer = () => {
-    if (
-      !selectedPlayer ||
-      nominationWasGivenForSelectionRef.current ||
-      selectedPlayerAlreadyRaised
-    ) {
+    if (!selectedPlayer || nominationWasGivenForSelectionRef.current) {
       return;
     }
 
     nominationWasGivenForSelectionRef.current = true;
     setNominationWasGivenForSelection(true);
-    raisedForVoting(selectedPlayer.id);
+    if (selectedPlayerAlreadyRaised) {
+      removeRaisedForVoting(selectedPlayer.id);
+    } else {
+      raisedForVoting(selectedPlayer.id);
+    }
     setSelectedPlayerId(null);
     setFoulWasGivenForSelection(false);
     setNominationWasGivenForSelection(false);
@@ -351,8 +354,7 @@ export const AcquaintancePage = () => {
             onClick={handleNominatePlayer}
             disabled={
               !selectedPlayer ||
-              nominationWasGivenForSelection ||
-              selectedPlayerAlreadyRaised
+              nominationWasGivenForSelection
             }
             sx={{
               background:
@@ -360,7 +362,7 @@ export const AcquaintancePage = () => {
               minWidth: 190,
             }}
           >
-            Nominate player
+            {selectedPlayerAlreadyRaised ? "Unnominate player" : "Nominate player"}
           </NightActionButton>
         </NightActionsWrapper>
       )}
